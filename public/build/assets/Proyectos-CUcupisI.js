@@ -1,0 +1,1 @@
+import{_ as t}from"./Layout-DYG4WfH5.js";import{c as e,w as r,d as s,o as a}from"./app-xuaM2RKQ.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const p={__name:"Proyectos",setup(_){return(c,o)=>(a(),e(t,null,{default:r(()=>[...o[0]||(o[0]=[s("h1",null,"Proyectos",-1)])]),_:1}))}};export{p as default};

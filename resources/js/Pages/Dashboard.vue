@@ -1,30 +1,37 @@
 <script setup>
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Head } from '@inertiajs/vue3';
+import Layout from "@/Layouts/Layout.vue";
+import Card from "@/Components/Card.vue";
+
+const items = [
+  {
+    nombre: "Cronometro",
+    descripcion: "Un cronometro con js",
+    accion: "vamos",
+    url: "/cronometro",
+    imagen: "/cronometro.jpg",
+  },
+  {
+    nombre: "Proyectos",
+    descripcion: "para ver los proyectos",
+    accion: "a ver",
+    url: "/proyectos",
+    imagen: "/proyectos.jpg",
+  },
+];
 </script>
 
 <template>
-    <Head title="Dashboard" />
-
-    <AuthenticatedLayout>
-        <template #header>
-            <h2
-                class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200"
-            >
-                Dashboard
-            </h2>
-        </template>
-
-        <div class="py-12">
-            <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
-                <div
-                    class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-gray-800"
-                >
-                    <div class="p-6 text-gray-900 dark:text-gray-100">
-                        You're logged in!
-                    </div>
-                </div>
-            </div>
-        </div>
-    </AuthenticatedLayout>
+  <Layout>
+    <div class="flex flex-row p-2 gap-2 h-screen">
+      <Card
+        v-for="(item, _) in items"
+        :key="_"
+        :nombre="item.nombre"
+        :descripcion="item.descripcion"
+        :accion="item.accion"
+        :url="item.url"
+        :imagen="item.imagen"
+      />
+    </div>
+  </Layout>
 </template>
