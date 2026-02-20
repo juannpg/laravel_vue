@@ -75,7 +75,7 @@ const deleteProyecto = (proyecto) => {
       </h2>
     </template>
 
-    <div class="py-12">
+    <div class="py-12 min-h-screen">
       <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
         <div
           class="glass-panel overflow-hidden shadow-2xl sm:rounded-2xl border border-white/5"

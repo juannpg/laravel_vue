@@ -21,7 +21,13 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'rol',
     ];
+
+    public function isAdmin(): bool
+    {
+        return $this->rol === 1;
+    }
 
     /**
      * The attributes that should be hidden for serialization.

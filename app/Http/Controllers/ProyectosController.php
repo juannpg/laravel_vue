@@ -10,8 +10,13 @@ class ProyectosController extends Controller
 {
     public function index()
     {
+        $user = auth()->user();
+        $proyectos = Proyecto::when(!$user || $user->rol !== 1, function ($query) {
+            return $query->where('nombre', '!=', 'proyecto admin');
+        })->get();
+
         return Inertia::render('Proyectos', [
-            'proyectos' => Proyecto::all() // Can add pagination later if needed
+            'proyectos' => $proyectos
         ]);
     }
 
